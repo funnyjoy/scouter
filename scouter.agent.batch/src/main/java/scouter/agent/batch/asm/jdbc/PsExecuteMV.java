@@ -51,7 +51,7 @@ public class PsExecuteMV extends LocalVariablesSorter implements Opcodes {
 	private static final String ADDS_SIGNATURE = "([I)V";
 
 	public PsExecuteMV(int access, String desc, MethodVisitor mv, String owner,String name) {
-		super(ASM5,access, desc, mv);
+		super(ASM9,access, desc, mv);
 		this.owner = owner;
 		this.returnType = Type.getReturnType(desc);
 	}

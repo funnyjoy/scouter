@@ -28,7 +28,7 @@ public class RsNextMV extends MethodVisitor implements Opcodes {
 	private static final String SIGNATURE = "()V";
 
 	public RsNextMV(String owner, MethodVisitor mv) {
-		super(ASM5, mv);
+		super(ASM9, mv);
 		this.owner = owner;
 	}
 	private String owner;

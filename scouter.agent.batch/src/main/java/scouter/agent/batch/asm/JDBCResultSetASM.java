@@ -84,7 +84,7 @@ public class JDBCResultSetASM implements IASM, Opcodes {
 class ResultSetCV extends ClassVisitor implements Opcodes {
 	private String owner;
 	public ResultSetCV(ClassVisitor cv) {
-		super(ASM5, cv);
+		super(ASM9, cv);
 	}
 	
 	@Override

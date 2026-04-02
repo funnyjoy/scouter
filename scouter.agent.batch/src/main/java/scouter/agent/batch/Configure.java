@@ -234,7 +234,7 @@ public class Configure {
 		Logger.println(CONFIG_SCOUTER_ENABLED + "=" + this.scouter_enabled);
 		Logger.println("scouter_standalone=" + this.scouter_standalone);
 		Logger.println("sql_enabled=" + this.sql_enabled);
-		Logger.println("sfa_dump_enabled=" + this.sql_enabled);
+		Logger.println("sfa_dump_enabled=" + this.sfa_dump_enabled);
 		if(sfa_dump_enabled){
 			Logger.println("sfa_dump_dir=" + this.sfa_dump_dir.getAbsolutePath());
 		}
@@ -289,29 +289,28 @@ public class Configure {
 			}
 		}
 		
-		this.sfa_dump_enabled = getBoolean("sfa_dump_enabled", true);
-		if(this.sfa_dump_enabled){
-			value = getValue("sfa_dump_dir", agent_dir_path + "/dump");
-			File dir = new File(value);
-			if(!dir.exists()){
-				try {
-					dir.mkdirs();
-				}catch(Exception ex){}
-			}
-			
-			if(dir.isFile()){
-				this.sfa_dump_enabled = false;				
-				System.err.println("sfa_dump_dir(" + dir.getAbsolutePath() + ") is file");				
-			}
-			
-			if(!dir.canWrite()){
-				this.sfa_dump_enabled = false;
-				System.err.println("sfa_dump_dir(" + dir.getAbsolutePath() + ") can't write");				
-			}
-			
-			this.sfa_dump_dir = dir;
-			this.sfa_dump_header_exists = getBoolean("sfa_dump_header_exists", true);
+		value = getValue("sfa_dump_dir", agent_dir_path + "/dump");
+		File dir = new File(value);
+		if(!dir.exists()){
+			try {
+				dir.mkdirs();
+			}catch(Exception ex){}
 		}
+		boolean dumpDirWritable = true;
+		if(dir.isFile()){
+			dumpDirWritable = false;
+			System.err.println("sfa_dump_dir(" + dir.getAbsolutePath() + ") is file");
+		}else if(!dir.canWrite()){
+			dumpDirWritable = false;
+			System.err.println("sfa_dump_dir(" + dir.getAbsolutePath() + ") can't write");
+		}else{
+			this.sfa_dump_dir = dir;
+		}
+		this.sfa_dump_enabled = getBoolean("sfa_dump_enabled", true);
+		if(this.sfa_dump_enabled && dumpDirWritable == false){
+			this.sfa_dump_enabled = false;
+		}
+		this.sfa_dump_header_exists = getBoolean("sfa_dump_header_exists", true);
 		this.sfa_dump_send_elapsed_ms = getLong("sfa_dump_send_elapsed_ms", 30000L);
 		this.batch_log_send_elapsed_ms = getLong("batch_log_send_elapsed_ms", 30000L);
 		

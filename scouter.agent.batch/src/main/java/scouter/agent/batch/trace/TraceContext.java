@@ -92,10 +92,10 @@ public class TraceContext {
 	
 	private void readBatchId(){
 		Configure config = Configure.getInstance();
+		args = System.getProperty("sun.java.command");
 		if("props".equals(config.batch_id_type)){
 			batchJobId = config.getValue(config.batch_id);
 		}else{
-			args = System.getProperty("sun.java.command");
 			StringTokenizer token = new StringTokenizer(args, " ");
 			if("args".equals(config.batch_id_type)){
 				int index = Integer.parseInt(config.batch_id);
@@ -385,7 +385,23 @@ public class TraceContext {
 		if(!dir.exists()){
 			dir.mkdirs();
 		}
-		return new StringBuilder(100).append(dir.getAbsolutePath()).append(fileSeparator).append(batchJobId).append('_').append(date).append('_').append(new SimpleDateFormat("HHmmss.SSS").format(dt)).append('_').append(pID).toString();	
+		return new StringBuilder(100).append(dir.getAbsolutePath()).append(fileSeparator).append(toSafeFileComponent(batchJobId)).append('_').append(date).append('_').append(new SimpleDateFormat("HHmmss.SSS").format(dt)).append('_').append(pID).toString();	
+	}
+
+	private String toSafeFileComponent(String value) {
+		if (value == null || value.length() == 0) {
+			return "NoId[Scouter]";
+		}
+		StringBuilder safe = new StringBuilder(value.length());
+		for (int i = 0; i < value.length(); i++) {
+			char ch = value.charAt(i);
+			if (Character.isLetterOrDigit(ch) || ch == '.' || ch == '-' || ch == '_') {
+				safe.append(ch);
+			} else {
+				safe.append('_');
+			}
+		}
+		return safe.toString();
 	}
 	
 	public List<TraceSQL> sortTraceSQLList(){

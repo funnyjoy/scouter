@@ -40,7 +40,7 @@ public class PsInitMV extends LocalVariablesSorter implements Opcodes {
     private boolean isUstatement = false;
 
 	public PsInitMV(int access, String desc, MethodVisitor mv, String owner) {
-		super(ASM5, access, desc, mv);
+		super(ASM9, access, desc, mv);
 		this.owner = owner;
 		this.sqlIdx = AsmUtil.getStringIdx(access, desc);
 

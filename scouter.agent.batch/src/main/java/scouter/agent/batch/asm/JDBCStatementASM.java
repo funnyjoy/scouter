@@ -76,7 +76,7 @@ public class JDBCStatementASM implements IASM, Opcodes {
 class StatementCV extends ClassVisitor implements Opcodes {
 	private String owner;
 	public StatementCV(ClassVisitor cv) {
-		super(ASM5, cv);
+		super(ASM9, cv);
 	}
 	
 	@Override

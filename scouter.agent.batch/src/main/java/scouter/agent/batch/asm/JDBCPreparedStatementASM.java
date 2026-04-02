@@ -114,7 +114,7 @@ class PreparedStatementCV extends ClassVisitor implements Opcodes {
     private String owner;
 
     public PreparedStatementCV(ClassVisitor cv, HashSet<String> noField) {
-		super(ASM5, cv);
+		super(ASM9, cv);
 		this.noField = noField;
 	}
 

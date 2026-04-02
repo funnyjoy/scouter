@@ -56,7 +56,7 @@ public class StExecuteMV extends LocalVariablesSorter implements Opcodes {
 	private static final String ADDS_SIGNATURE = "([I)V";
 
 	public StExecuteMV(int access, String desc, MethodVisitor mv, String owner, String name) {
-		super(ASM5, access, desc, mv);
+		super(ASM9, access, desc, mv);
 		this.returnType = Type.getReturnType(desc);
         this.owner = owner;
 	}
